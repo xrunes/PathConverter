@@ -27,6 +27,9 @@ namespace PathConverter
 
             // 复制按钮点击事件
             btnCopy.Click += BtnCopy_Click;
+
+            // 新增：清空按钮点击事件
+            btnClear.Click += BtnClear_Click;  // 添加这行
         }
 
         private void TxtInput_TextChanged(object sender, EventArgs e)
@@ -75,6 +78,17 @@ namespace PathConverter
             {
                 System.Diagnostics.Debug.WriteLine("图标加载失败: " + ex.Message);
             }
+        }
+
+        // 新增：清空按钮点击事件处理方法
+        private void BtnClear_Click(object sender, EventArgs e)
+        {
+            // 清空输入框
+            txtInput.Text = string.Empty;
+
+            // 由于 TextChanged 事件会自动触发，输出框也会被清空
+            // 可以添加可选的声音或视觉反馈
+            txtInput.Focus();  // 将焦点设置回输入框
         }
     }
 }
